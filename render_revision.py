@@ -94,7 +94,7 @@ def anchor_plot(out, correlations):
 
 
 def matched_scatter(out, processed, correlations):
-    fig, axes = plt.subplots(2, 2, figsize=(8.6, 5.6), layout="constrained")
+    fig, axes = plt.subplots(2, 2, figsize=(8.6, 5.8), layout="constrained")
     tox21 = pd.read_csv(processed/"activity_anchors.csv", usecols=["chem", "specific_p5"])
     toxval = pd.read_csv(processed/"oral_rat_noael.csv")
     anchors = [("specific_p5", tox21, r"Filtered Tox21 p5 (log$_{10}$ $\mu$M)"),
@@ -110,29 +110,41 @@ def matched_scatter(out, processed, correlations):
             for key, name, marker, color in [("p5_1", "Legacy p5", "o", BLUE),
                                               ("rank20_2", "Rank 20", "^", ORANGE)]:
                 ax.scatter(matched[anchor], matched[key], s=15, alpha=.65, marker=marker,
-                           color=color, linewidths=0,
-                           label=f"{name} ({stats[key]:.2f})")
-            ax.set(title=f"{cell}, n = {len(matched)}", xlabel=xlabel, ylim=(-2.1, 2.55))
+                           color=color, linewidths=0,label=name)
+            ax.axhline(2, color="#aeb6c0", linestyle=":", linewidth=1)
+            ax.set(title=(f"{cell} | n={len(matched)} | "
+                          f"ρ: {stats['p5_1']:.2f}, {stats['rank20_2']:.2f}"),
+                   xlabel=xlabel, ylim=(-2.1, 2.55))
             if j == 0:
                 ax.set_ylabel(r"tPOD (log$_{10}$ $\mu$M)")
-            ax.legend(loc="center right", frameon=False, fontsize=9)
+    handles,labels=axes[0,0].get_legend_handles_labels()
+    fig.legend(handles,labels,loc="outside upper center",ncols=2,frameon=False)
     save(fig, out/"matched_anchors.pdf")
 
 
 def transfer_plot(out, stats):
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 2.9), layout="constrained")
-    comparators = [("HepaRG","Within",BLUE),("U-2 OS","Within",ORANGE),("U-2 OS","Transfer",GREEN)]
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.6), layout="constrained")
     ticks = np.arange(4)
-    for i,(cell,mode,color) in enumerate(comparators):
-        vals = [stats[cell]["endpoints"][k].get(mode,{}) for k in RULES[:4]]
-        name = f"{cell} {mode.lower()}"
-        axes[0].plot(ticks,[v.get("joint",np.nan) for v in vals],"o-",color=color,label=name)
-        axes[1].plot(ticks,[v.get("n",0)/stats[cell]["n_test"] for v in vals],"s-",color=color)
+    u = stats["U-2 OS"]["endpoints"]
+    h = stats["HepaRG"]["endpoints"]
+    for offset, cell, mode, field, name, color, marker in [
+        (-.24,h,"Within","joint","HepaRG joint",BLUE,"o"),
+        (-.12,u,"Within","joint","U-2 OS joint",ORANGE,"s"),
+        (0.,u,"Transfer","joint","U-2 OS frozen weights",GREEN,"^"),
+        (.12,u,"Transfer","direct","U-2 OS direct",GRAY,"D"),
+        (.24,u,"Transfer","constant_error","U-2 OS training median","#9d448a","X"),
+    ]:
+        vals = [cell[k][mode] for k in RULES[:4]]
+        axes[0].plot(ticks+offset,[v[field] for v in vals],marker,ls="none",color=color,ms=5,label=name)
+        if field=="joint":
+            denom=stats["HepaRG" if cell is h else "U-2 OS"]["n_test"]
+            axes[1].plot(ticks+offset,[v["n"]/denom for v in vals],marker,ls="none",color=color,ms=5)
     for ax,title,label in [(axes[0],"A. Paired point recovery","Median absolute error"),
                            (axes[1],"B. Estimability","Paired fraction of test cohort")]:
-        ax.set(xticks=ticks,xticklabels=NAMES[:4],title=title,ylabel=label)
+        ax.set(xticks=ticks,xticklabels=NAMES[:4],title=title,ylabel=label,xlim=(-.45,3.45))
         ax.tick_params(axis="x",rotation=22)
-    axes[0].legend(frameon=False,fontsize=7)
+    handles,labels=axes[0].get_legend_handles_labels()
+    fig.legend(handles,labels,loc="outside upper center",ncols=3,fontsize=8,frameon=False)
     save(fig,out/"transfer.pdf")
 
 
@@ -210,7 +222,30 @@ def main(root=Path("results"), out=Path("generated"), processed=Path("data/proce
                     cal.append([cell,mode,"p5" if k=="p5_1" else "Rank 20",str(v["n_calibration"]),str(v["n"])] +
                                [f'{100*v[t]["coverage"]:.1f} / {v[t]["width"]:.2f}'
                                 for t in ("constant","raw_width","local")])
+    sources = []
+    for slug in ("heparg","u2os"):
+        report = load(root/f"review_{slug}.json")
+        for direction in ("HepaRG to U-2 OS","U-2 OS to HepaRG"):
+            group = report[direction]
+            for rule in ("p5_1","rank20_2"):
+                m = group["rules"][rule]
+                sources.append([direction,group["panel"],"p5" if rule=="p5_1" else "Rank 20",
+                                str(m["n"]),fmt(m["direct"]),fmt(m["joint"]),
+                                fmt(m["constant_error"]),fmt(m["joint_rank_rho"])])
+    well_rows = []
+    sensitivity = load(root/"review_wells.json")
+    for cell in CELLS:
+        for key,label in [("legacy_vs_fixed","p5 / rank 20"),("baseline","Zero / fitted offset"),
+                          ("screened_legacy_vs_fixed","p5 / rank 20 + screen"),
+                          ("screened_baseline","Zero / fitted offset + screen")]:
+            row=sensitivity[cell]["matched"][key]
+            estimates=[v for k,v in row.items() if k!="n" and not k.endswith("_ci")] if row else []
+            well_rows.append([cell,label,str(row["n"]) if row else "--",
+                              *(map(fmt,estimates) if estimates else ["--","--"])])
     for name,text in {
+        "review_transfer":table("lllrrrrr",["Direction","Panel","Rule","$n$","Direct","Joint",
+                                             "Median","Joint rank"],sources),
+        "review_wells":table("llrrr",["Cell","Comparison","$n$","First $\\rho$","Second $\\rho$"],well_rows),
         "revision_endpoints":table("llrrrrr",["Cell","Rule","Full $n$","Median","At floor","Paired $n$","Joint error"],diagnostics),
         "revision_anchor":table("llrrrrrr",["Cell","Rule","Full $n$","Full $\\rho$","Paired $n$","Direct $\\rho$","Joint $\\rho$","Diff. CI"],anchors),
         "revision_calibration":table("lllrrrrr",["Cell","Mode","Rule","Cal. $n$","Test $n$","Constant","Raw width","Local"],cal),

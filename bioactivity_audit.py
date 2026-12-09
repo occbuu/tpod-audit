@@ -103,13 +103,15 @@ def compare(rows, anchors):
                            "cytotoxicity_p5","oral_rat_noael"]:
                 if anchor not in merged:
                     continue
-                cols = [anchor, "reference", "direct"]
+                cols = [anchor, "reference"]
+                if merged["direct"].notna().any():
+                    cols.append("direct")
                 if merged["median"].notna().any():
                     cols.append("median")
                 # Preserve the full-series matched count before availability of sparse fits.
                 full = merged[[anchor,"reference"]].dropna()
                 full_result = bootstrap_correlation(full)
-                paired = bootstrap_correlation(merged[cols].dropna())
+                paired = bootstrap_correlation(merged[cols].dropna()) if len(cols)>2 else None
                 matrices[anchor] = {"full": full_result, "paired": paired}
             results[rule] = matrices
         cohort["endpoint"] = results

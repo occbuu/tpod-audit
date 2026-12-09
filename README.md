@@ -34,3 +34,23 @@ The download and 128-draw curve evaluation can take substantial disk space and t
 The two lines share an ordered feature panel and split assignments for shared DTXSIDs. The frozen transfer fit uses HepaRG training curves and residual donors. Target training data establish the common panel and endpoint scale, while target calibration uses a separate split.
 
 Primary input sources are the [EPA HTTr Open Data Registry](https://registry.opendata.aws/epa-ccte-httr/), [GEO GSE284321](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284321), [EPA invitrodb v4.3](https://doi.org/10.23645/epacomptox.6062623.v14), [Reactome](https://reactome.org/download-data), and [ToxValDB](https://doi.org/10.23645/epacomptox.20394501).
+
+## Reviewer sensitivity analyses
+
+After creating the two original cohort arrays, regenerate both probe panels and run the reviewer comparisons from the analysis directory.
+
+```powershell
+python prepare_u2os.py --heparg --peer data/processed/u2os.npz --rank-own-panel --out data/processed/heparg_own.npz
+python prepare_u2os.py --peer data/processed/heparg_own.npz --out data/processed/u2os_heparg_panel.npz
+python review_audit.py wells
+python review_audit.py heparg
+python review_audit.py u2os
+python tcpl_reference.py
+python render_revision.py
+```
+
+The optional R comparator requires R and CRAN tcplfit2. For a headless run, `--source DIRECTORY` accepts the unpacked official CRAN source and requires the package numDeriv. The shipped comparison uses a seeded 30-chemical subset from U-2 OS with filtered Tox21 matches. Run the original endpoint audit to regenerate the training-constant and conformal sensitivity summaries.
+
+See the [interactive demo](demo_app/README.md).
+
+EPA identifies August 2025 as the invitrodb v4.3 database release. The PubChem export used for this study is the separate ZIP snapshot named 19AUG2026 in the manifest. Its download endpoint and size were verified by a range request against the local copy.

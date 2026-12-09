@@ -1,0 +1,794 @@
+{
+  "HepaRG": {
+    "p5_1 1": {
+      "n_policy_validation": 204,
+      "additional_levels": [
+        2
+      ],
+      "budgets": [
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 19,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.24692585303896228,
+            "random_expected": 0.24816513647515195
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9633507853403142,
+            "random_expected": 0.9596776404155588
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.5650209948830749,
+          "fraction": 0.1
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 38,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.23464177617804896,
+            "random_expected": 0.2410873752402616
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9633507853403142,
+            "random_expected": 0.9612400975850444
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.5236301848442917,
+          "fraction": 0.2
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 57,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.227843046977106,
+            "random_expected": 0.23400961400537137
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9633507853403142,
+            "random_expected": 0.9628025547545299
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.4865070184744045,
+          "fraction": 0.3
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 76,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.21625927810344056,
+            "random_expected": 0.22693185277048106
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9633507853403142,
+            "random_expected": 0.9643650119240151
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.47710175459880966,
+          "fraction": 0.4
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 96,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.2114265241880058,
+            "random_expected": 0.21948157778638605
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9738219895287958,
+            "random_expected": 0.9660097036813685
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.47710175459880966,
+          "fraction": 0.5
+        }
+      ]
+    },
+    "rank20_2 1": {
+      "n_policy_validation": 117,
+      "additional_levels": [
+        7
+      ],
+      "budgets": [
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 12,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.4285196249150006,
+            "random_expected": 0.4025984255089244
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.864406779661017,
+            "random_expected": 0.8797759264579144
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 1.0660809338328021,
+          "fraction": 0.1
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 24,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.3978637011189298,
+            "random_expected": 0.3774789360713812
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.8898305084745762,
+            "random_expected": 0.8866704969836252
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 1.0252607164699683,
+          "fraction": 0.2
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 35,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.37467498876224825,
+            "random_expected": 0.3544527374203
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.9067796610169492,
+            "random_expected": 0.8929905199655273
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 0.8834986405772338,
+          "fraction": 0.3
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 47,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.33112197231461904,
+            "random_expected": 0.3293332479827568
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.923728813559322,
+            "random_expected": 0.8998850904912382
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 0.8446787990561837,
+          "fraction": 0.4
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 59,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.29155036551306934,
+            "random_expected": 0.3042137585452137
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.9322033898305084,
+            "random_expected": 0.9067796610169492
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 0.6710157226429365,
+          "fraction": 0.5
+        }
+      ]
+    },
+    "p5_1 2": {
+      "n_policy_validation": 204,
+      "additional_levels": [
+        2,
+        7
+      ],
+      "budgets": [
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 19,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.2321182885150245,
+            "random_expected": 0.2449825182439016
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9738219895287958,
+            "random_expected": 0.9607192785285492
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.519914466757862,
+          "fraction": 0.1
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 38,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.219011507535864,
+            "random_expected": 0.23472213877776096
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9738219895287958,
+            "random_expected": 0.9633233738110251
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.47726607471704485,
+          "fraction": 0.2
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 57,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.20749005214998045,
+            "random_expected": 0.22446175931162032
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9738219895287958,
+            "random_expected": 0.9659274690935006
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.4417439880242605,
+          "fraction": 0.3
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 76,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.19726196543281158,
+            "random_expected": 0.21420137984547974
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9738219895287958,
+            "random_expected": 0.9685315643759765
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.4189288593845849,
+          "fraction": 0.4
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 191,
+          "n_followup": 96,
+          "mean_error": {
+            "initial": 0.2552428977100422,
+            "triage": 0.18735864449857245,
+            "random_expected": 0.2034009804074369
+          },
+          "within_decade": {
+            "initial": 0.9581151832460733,
+            "triage": 0.9842931937172775,
+            "random_expected": 0.9712727173048984
+          },
+          "p90_initial": 0.5803393771410397,
+          "p90_triage": 0.4189288593845849,
+          "fraction": 0.5
+        }
+      ]
+    },
+    "rank20_2 2": {
+      "n_policy_validation": 115,
+      "additional_levels": [
+        5,
+        7
+      ],
+      "budgets": [
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 12,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.3799496375376338,
+            "random_expected": 0.39278187080749755
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.9067796610169492,
+            "random_expected": 0.8849468543521977
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 0.9259176434043797,
+          "fraction": 0.1
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 24,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.3172537728939657,
+            "random_expected": 0.3578458266685276
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.940677966101695,
+            "random_expected": 0.8970123527721919
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 0.8100837855078935,
+          "fraction": 0.2
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 35,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.2889055919243618,
+            "random_expected": 0.32582111954113857
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.9576271186440678,
+            "random_expected": 0.90807239299052
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 0.5889673451628236,
+          "fraction": 0.3
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 47,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.24516051429005126,
+            "random_expected": 0.29088507540216874
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.9745762711864406,
+            "random_expected": 0.9201378914105143
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 0.5226412434233516,
+          "fraction": 0.4
+        },
+        {
+          "n_total": 191,
+          "n_evaluable": 118,
+          "n_followup": 59,
+          "mean_error": {
+            "initial": 0.42771791494646766,
+            "triage": 0.20391807869611261,
+            "random_expected": 0.25594903126319885
+          },
+          "within_decade": {
+            "initial": 0.8728813559322034,
+            "triage": 0.9830508474576272,
+            "random_expected": 0.9322033898305084
+          },
+          "p90_initial": 1.082434610300936,
+          "p90_triage": 0.44574779572837514,
+          "fraction": 0.5
+        }
+      ]
+    }
+  },
+  "U-2 OS": {
+    "p5_1 1": {
+      "n_policy_validation": 139,
+      "additional_levels": [
+        2
+      ],
+      "budgets": [
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 14,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.214456154772644,
+            "random_expected": 0.21454865010248997
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 0.9712230215827338,
+            "random_expected": 0.977692666011076
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.6023137350062673,
+          "fraction": 0.1
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 28,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.211128521890519,
+            "random_expected": 0.20959139867610554
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 0.9712230215827338,
+            "random_expected": 0.9769680658351017
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.5777147648886828,
+          "fraction": 0.2
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 42,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.1995412667049592,
+            "random_expected": 0.20463414724972118
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 0.9712230215827338,
+            "random_expected": 0.9762434656591275
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.5685788618998792,
+          "fraction": 0.3
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 56,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.19052610527464212,
+            "random_expected": 0.1996768958233368
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 0.9712230215827338,
+            "random_expected": 0.9755188654831529
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.5685788618998792,
+          "fraction": 0.4
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 70,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.18223242306140064,
+            "random_expected": 0.1947196443969524
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 0.9712230215827338,
+            "random_expected": 0.9747942653071787
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.45913111004534096,
+          "fraction": 0.5
+        }
+      ]
+    },
+    "rank20_2 1": {
+      "n_policy_validation": 89,
+      "additional_levels": [
+        7
+      ],
+      "budgets": [
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 9,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.3411385851099061,
+            "random_expected": 0.4506456497896992
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.9354838709677419,
+            "random_expected": 0.8640305237599722
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.6370955382192018,
+          "fraction": 0.1
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 19,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.28525116452266686,
+            "random_expected": 0.40770333699612266
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.956989247311828,
+            "random_expected": 0.8802173661694992
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.5685425607299727,
+          "fraction": 0.2
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 28,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.2564776928794245,
+            "random_expected": 0.3690552554819039
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.967741935483871,
+            "random_expected": 0.8947855243380738
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.5254254968204716,
+          "fraction": 0.3
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 37,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.23643190720698187,
+            "random_expected": 0.33040717396768504
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.967741935483871,
+            "random_expected": 0.9093536825066483
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.5254254968204716,
+          "fraction": 0.4
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 46,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.20714014447555607,
+            "random_expected": 0.2917590924534661
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.989247311827957,
+            "random_expected": 0.9239218406752225
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.4582156378194952,
+          "fraction": 0.5
+        }
+      ]
+    },
+    "p5_1 2": {
+      "n_policy_validation": 139,
+      "additional_levels": [
+        2,
+        5
+      ],
+      "budgets": [
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 14,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.18075539351269287,
+            "random_expected": 0.20810475759981936
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 0.9856115107913669,
+            "random_expected": 0.9805910667149732
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.4855288695940535,
+          "fraction": 0.1
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 28,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.1616369621534744,
+            "random_expected": 0.19670361367076442
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 1.0,
+            "random_expected": 0.9827648672428964
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.3576673434962047,
+          "fraction": 0.2
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 42,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.14525876758968292,
+            "random_expected": 0.18530246974170944
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 1.0,
+            "random_expected": 0.9849386677708194
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.33222256732506755,
+          "fraction": 0.3
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 56,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.13523394821165818,
+            "random_expected": 0.17390132581265452
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 1.0,
+            "random_expected": 0.9871124682987423
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.3091850139754351,
+          "fraction": 0.4
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 139,
+          "n_followup": 70,
+          "mean_error": {
+            "initial": 0.21950590152887434,
+            "triage": 0.12390125104340916,
+            "random_expected": 0.16250018188359955
+          },
+          "within_decade": {
+            "initial": 0.9784172661870504,
+            "triage": 1.0,
+            "random_expected": 0.9892862688266651
+          },
+          "p90_initial": 0.6373835921287538,
+          "p90_triage": 0.29729316460806104,
+          "fraction": 0.5
+        }
+      ]
+    },
+    "rank20_2 2": {
+      "n_policy_validation": 84,
+      "additional_levels": [
+        5,
+        7
+      ],
+      "budgets": [
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 9,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.3432990807838183,
+            "random_expected": 0.448077360476757
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.9247311827956989,
+            "random_expected": 0.8629899410336456
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.669403336928543,
+          "fraction": 0.1
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 19,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.2855163239164979,
+            "random_expected": 0.40228139289102244
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.946236559139785,
+            "random_expected": 0.8780205804139207
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.5685425607299727,
+          "fraction": 0.2
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 28,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.25440531014897244,
+            "random_expected": 0.36106502206386126
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.956989247311828,
+            "random_expected": 0.8915481558561683
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.5254254968204716,
+          "fraction": 0.3
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 37,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.23487843858414326,
+            "random_expected": 0.31984865123670025
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.956989247311828,
+            "random_expected": 0.9050757312984161
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.5254254968204716,
+          "fraction": 0.4
+        },
+        {
+          "n_total": 139,
+          "n_evaluable": 93,
+          "n_followup": 46,
+          "mean_error": {
+            "initial": 0.489293731303918,
+            "triage": 0.19392306690528843,
+            "random_expected": 0.2786322804095392
+          },
+          "within_decade": {
+            "initial": 0.8494623655913979,
+            "triage": 0.978494623655914,
+            "random_expected": 0.9186033067406636
+          },
+          "p90_initial": 1.2015811755774968,
+          "p90_triage": 0.43358631727688274,
+          "fraction": 0.5
+        }
+      ]
+    }
+  }
+}

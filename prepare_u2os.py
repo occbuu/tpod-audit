@@ -50,11 +50,13 @@ def verify_files(directory, filenames):
             raise ValueError(f"EPA checksum mismatch for {name}")
 
 
-def build(raw, out, panel_size, match_u2os=None):
+def build(raw, out, panel_size, match_u2os=None, *, heparg=False, peer=None, rank_own=False):
+    if match_u2os:
+        heparg, peer = True, match_u2os
     metadata_file = ("httr_heparg2d_toxcast_metadata_sample_info_w_qc_metrics.csv"
-                     if match_u2os else METADATA)
+                     if heparg else METADATA)
     meta = pd.read_csv(raw / metadata_file, low_memory=False)
-    treated, vehicle = cohort(meta, "HepaRG-2D" if match_u2os else "U-2 OS")
+    treated, vehicle = cohort(meta, "HepaRG-2D" if heparg else "U-2 OS")
     names = treated.dtxsid.unique()
     if len(names) < 100:
         raise ValueError("Too few complete eight-level series")
@@ -62,19 +64,19 @@ def build(raw, out, panel_size, match_u2os=None):
     order = np.random.default_rng(284321).permutation(len(names))
     train, val, test = np.split(order, [len(order)*6//10, len(order)*8//10])
     fixed_panel = None
-    if match_u2os:
-        with np.load(match_u2os) as peer:
-            fixed_panel = peer["probes"]
-            peer_ids = peer["chemicals"]
+    if peer:
+        with np.load(peer) as paired:
+            fixed_panel = None if rank_own else paired["probes"]
+            peer_ids = paired["chemicals"]
             sides = {key: i for i, side in enumerate(("train", "val", "test"))
-                     for key in peer_ids[peer[side]]}
+                     for key in peer_ids[paired[side]]}
         own = {int(row): i for i, group in enumerate((train, val, test)) for row in group}
         groups = [[i for i, key in enumerate(names) if sides.get(key, own[i]) == group]
                   for group in range(3)]
         train, val, test = (np.asarray(group) for group in groups)
-    directory = raw / ("heparg_geo" if match_u2os else "u2os_counts")
+    directory = raw / ("heparg_geo" if heparg else "u2os_counts")
     needed = sorted({Path(name).name for name in treated.count_file.unique()})
-    if not match_u2os:
+    if not heparg:
         verify_files(directory, needed)
     out.parent.mkdir(parents=True, exist_ok=True)
     probes = None
@@ -86,7 +88,7 @@ def build(raw, out, panel_size, match_u2os=None):
                 raise ValueError("Treatment and matched vehicles span separate matrices")
             sample_ids = set(part.sample_id) | set(controls.sample_id)
             name = Path(count_file).name
-            if match_u2os:
+            if heparg:
                 name = f"GSE284321_{name}.gz"
             counts = pd.read_csv(directory / name, index_col="probe_id",
                                  usecols=lambda col: col == "probe_id" or col in sample_ids,
@@ -127,7 +129,7 @@ def build(raw, out, panel_size, match_u2os=None):
         else:
             chosen = pd.Index(probes).get_indexer(fixed_panel)
             if (chosen < 0).any():
-                raise ValueError("HepaRG does not contain all U-2 OS panel probes")
+                raise ValueError("The cohort does not contain every probe in the peer panel")
         selected = np.take(dense, chosen, axis=3)
         dense._mmap.close()
         del dense
@@ -146,7 +148,15 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=Path("data/processed/u2os.npz"))
     parser.add_argument("--panel-size", type=int, default=2000)
     parser.add_argument("--match-u2os", type=Path, help="Build matched HepaRG using existing U-2 OS splits and probes")
+    parser.add_argument("--heparg", action="store_true", help="Read HepaRG rather than U-2 OS")
+    parser.add_argument("--peer", type=Path, help="Use the supplied cohort to align shared chemical splits and probe order")
+    parser.add_argument("--rank-own-panel", action="store_true", help="Rank this cohort's training probes while inheriting shared splits")
     args = parser.parse_args()
+    if args.match_u2os and (args.heparg or args.peer or args.rank_own_panel):
+        parser.error("--match-u2os is the shorthand for --heparg --peer")
+    if args.rank_own_panel and not args.peer:
+        parser.error("--rank-own-panel requires --peer")
     if args.panel_size < 1:
         parser.error("--panel-size must be positive")
-    build(args.raw, args.out, args.panel_size, args.match_u2os)
+    build(args.raw, args.out, args.panel_size, args.match_u2os, heparg=args.heparg,
+          peer=args.peer, rank_own=args.rank_own_panel)

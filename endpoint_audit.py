@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
-from scipy.stats import spearmanr
+from scipy.stats import betabinom, spearmanr
 from threadpoolctl import threadpool_limits
 
 from conditional_curve import ConditionalCurveModel
@@ -20,6 +20,8 @@ RULES = ("p5_1", "p5_1349", "rank20_1349", "rank20_2", "rank20_constant_2",
 
 
 def fitted_curve(curves, observed, grid, constant=False):
+    if constant and len(observed) <= 4:
+        raise ValueError("The free-offset mean fit requires more than four concentrations")
     model, _, midpoint, slope = design_matrix(tuple(observed), tuple(grid))
     data = curves[:, observed, :].transpose(1, 0, 2).reshape(len(observed), -1)
     cap = 1.2 * (np.ptp(data, axis=0) if constant else np.abs(data).max(axis=0))
@@ -103,8 +105,11 @@ def endpoints(curves, observed, grid, bmr, pathway=None, draw_only=False):
     result = {"p5_1": summarize(low), "p5_1349": summarize(middle),
               "rank20_1349": summarize(middle, 20), "rank20_2": summarize(high, 20)}
     if not draw_only:
-        offset = fitted_curve(curves, observed, grid, constant=True)
-        result["rank20_constant_2"] = summarize(crossings(offset, 2*bmr, grid, shape, in_range=True), 20)
+        result["rank20_constant_2"] = np.full(len(curves), np.nan)
+        if len(observed) > 4:
+            offset = fitted_curve(curves, observed, grid, constant=True)
+            result["rank20_constant_2"] = summarize(
+                crossings(offset, 2*bmr, grid, shape, in_range=True), 20)
         result["reactome_1349"] = pathway(middle)
         result["n_legacy_hits"] = np.isfinite(low).sum(axis=1)
         result["n_early"] = (low <= grid[0]+.25).sum(axis=1)
@@ -157,9 +162,22 @@ def adaptive(train_feature, train_abs_error, calibration, test):
                "local": local, "constant": lambda frame: np.ones(len(frame))}
     result = {"n": len(test), "n_calibration": len(calibration), "n_scale_training": int(keep.sum())}
     groups = test.obs_norm >= np.median(train_feature)
+    result["levels"] = {}
+    result["finite_sample_reference"] = coverage_reference(len(calibration), len(test), .95)
     for name, scaling in periods.items():
-        tau = conformal_quantile((cal_error/scaling(calibration)).to_numpy())
-        margin = tau*scaling(test)
+        scores = (cal_error/scaling(calibration)).to_numpy()
+        scale_test = scaling(test)
+        tau = conformal_quantile(scores)
+        margin = tau*scale_test
+        result["levels"][name] = {}
+        for level in range(80, 100):
+            order = int(np.ceil(level*(len(scores)+1)/100))
+            if order <= len(scores):
+                evaluated = np.partition(scores, order-1)[order-1] * scale_test
+                result["levels"][name][str(level)] = {
+                    "coverage": float(np.mean(true_error <= evaluated)),
+                    "width": float(np.median(2*evaluated)),
+                }
         hit = np.asarray(true_error <= margin)
         width = np.asarray(2*margin)
         result[name] = {
@@ -169,6 +187,14 @@ def adaptive(train_feature, train_abs_error, calibration, test):
                        for g in (np.asarray(~groups), np.asarray(groups))],
         }
     return result
+
+
+def coverage_reference(n_calibration, n_test, confidence):
+    """Central predictive range for empirical coverage with continuous IID scores."""
+    order = int(np.ceil(confidence*(n_calibration+1)))
+    if order > n_calibration:
+        return [1., 1.]
+    return (betabinom.ppf([.025,.975], n_test, order, n_calibration+1-order)/n_test).tolist()
 
 
 def case(target, name, raw, draws, source=None):
@@ -243,8 +269,16 @@ def case(target, name, raw, draws, source=None):
                 dr = np.abs(ref[ok]-direction[ok])
                 jr = np.abs(ref[ok]-testing["median"].to_numpy()[ok])
                 if ok.any():
+                    training_reference = whole[rule][train]
+                    constant = float(np.nanmedian(training_reference))
                     stats["endpoints"][rule][mode] = {
                         "n": int(ok.sum()), "direct": float(np.median(dr)), "joint": float(np.median(jr)),
+                        "train_constant": constant,
+                        "constant_error": float(np.median(np.abs(ref[ok]-constant))),
+                        "test_oracle_error": float(np.median(np.abs(ref[ok]-np.median(ref[ok])))),
+                        "reference_q": np.quantile(ref[ok], [.25,.5,.75]).tolist(),
+                        "joint_minus_constant_ci": paired_ci(np.abs(ref[ok]-constant)-jr,
+                                                             np.random.default_rng(712), np.median),
                         "median_gain_ci": paired_ci(dr-jr, np.random.default_rng(712), np.median)}
     return stats, pd.concat(rows, ignore_index=True)
 

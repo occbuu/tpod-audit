@@ -10,7 +10,8 @@ from openpyxl import Workbook
 
 from anchor_tox21 import anchors
 from bioactivity_audit import bootstrap_correlation
-from endpoint_audit import adaptive, fitted_curve, summarize
+from endpoint_audit import adaptive, coverage_reference, fitted_curve, summarize
+from review_audit import replicate_fit
 from toxval_audit import oral_noael
 from conditional_curve import ConditionalCurveModel
 from evaluate import anchor_agreement, calibrate, conformal_quantile, followup
@@ -106,6 +107,22 @@ class EndpointAuditTests(unittest.TestCase):
         self.assertAlmostEqual(stats["p5_1"], -1)
         self.assertAlmostEqual(stats["rank20_2"], 1)
         np.testing.assert_allclose(stats["rank_minus_p5_ci"], [2, 2])
+
+
+    def test_free_offset_mean_fit_needs_more_than_four_levels(self):
+        grid = np.linspace(-1.5,2,8)
+        with self.assertRaisesRegex(ValueError,"more than four concentrations"):
+            fitted_curve(np.ones((1,8,2)),[0,2,5,7],grid,constant=True)
+        levels = np.array([0,2,5,7])
+        signal = 0.5 + 3/(1+10**(2*(.5-grid)))
+        wells = signal[None,:,None,None]+np.array([-.02,0,.02])[None,None,:,None]
+        fit, screen = replicate_fit(wells,levels,grid,offset=True)
+        self.assertTrue(fit[-1].item())
+        self.assertTrue(screen.item())
+
+    def test_split_conformal_predictive_coverage_reference(self):
+        np.testing.assert_allclose(coverage_reference(85,93,.95),[82/93,1])
+        self.assertEqual(coverage_reference(85,93,.99),[1.,1.])
 
     def test_adaptive_scores_share_a_pooled_calibration_set(self):
         x = np.arange(32, dtype=float)
