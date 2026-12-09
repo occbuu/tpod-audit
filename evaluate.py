@@ -1,7 +1,4 @@
 """Aggregate-only evaluation for independent calibration and limited follow-up."""
-import argparse
-import json
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -133,40 +130,3 @@ def anchor_agreement(test, activity):
         "direct_rho": float(observed[2]), "joint_minus_reference": float(observed[1]-observed[0]),
         "joint_minus_reference_ci": np.nanquantile(delta, [.025, .975]).tolist(),
     }
-
-
-def archived_layout(tp, strategy, name, design):
-    tp = tp.loc[tp.design_tag.eq(design),
-                ["chem", "gold", "ridge_joint_med", "ridge_joint_lo", "ridge_joint_hi"]]
-    merged = tp.merge(strategy, on="chem", validate="one_to_one")
-    if len(merged) != len(tp) or not np.allclose(merged.gold_x, merged.gold_y):
-        raise ValueError(f"Archived {name} identifiers or reference tPODs differ")
-    return merged.rename(columns={"gold_x": "reference", "ridge_joint_med": "median",
-                                  "ridge_joint_lo": "lo", "ridge_joint_hi": "hi"})
-
-
-def archived(source):
-    val_tp = pd.read_csv(source / "s50_joint_tpod_rows_val.csv")
-    test_tp = pd.read_csv(source / "s50_joint_tpod_rows_test.csv")
-    design_test = pd.read_csv(source / "s51_triage_nextdose_rows_test.csv")
-    report = {}
-    for name, design in [("even_1+3+6+8", "budget_m4"), ("archived_3+5+7+8", "sparse_main_3+5+7+8")]:
-        feature_val = pd.read_csv(source / f"s51_triage_rows_val_{name}.csv")
-        val = archived_layout(val_tp, feature_val, name, design)
-        test = archived_layout(test_tp, design_test.loc[design_test.design_name.eq(name)], name, design)
-        report[name] = {
-            "calibration": calibrate(val, test),
-            "fixed_fifth": followup(test, "err4", "err5_fixed_val", "ridge_joint_width"),
-            "ridge_fifth": followup(test, "err4", "err5_bayes_ridge", "ridge_joint_width"),
-        }
-    return report
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=Path("data/archive"))
-    parser.add_argument("--out", type=Path, default=Path("results/heparg_archived.json"))
-    args = parser.parse_args()
-    result = archived(args.archive)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")

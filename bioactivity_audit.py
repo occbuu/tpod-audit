@@ -73,6 +73,10 @@ def bootstrap_correlation(data, draws=2000):
     if "median" in columns and "median" in result:
         delta = draws_rho[:,columns.get_loc("median")] - draws_rho[:,0]
         result["joint_minus_full_ci"] = np.nanquantile(delta,[.025,.975]).tolist()
+    if {"specific_p5", "cytotoxicity_p5"} <= set(columns):
+        delta = draws_rho[:, columns.get_loc("cytotoxicity_p5")] - draws_rho[:, columns.get_loc("specific_p5")]
+        if np.isfinite(delta).any():
+            result["viability_minus_filtered_ci"] = np.nanquantile(delta, [.025,.975]).tolist()
     if {"p5_1", "rank20_2"} <= set(columns):
         delta = draws_rho[:,columns.get_loc("rank20_2")] - draws_rho[:,columns.get_loc("p5_1")]
         if np.isfinite(delta).any():
@@ -91,6 +95,10 @@ def compare(rows, anchors):
             if anchor in anchors:
                 common = anchors[["chem",anchor]].merge(rank_subset, on="chem").dropna()
                 cohort["same_chemicals"][anchor] = bootstrap_correlation(common[[anchor,"p5_1","rank20_2"]])
+        if {"specific_p5", "cytotoxicity_p5"} <= set(anchors.columns):
+            keys = ["specific_p5", "cytotoxicity_p5"]
+            common_anchors = anchors[["chem",*keys]].merge(rank_subset[["rank20_2"]],on="chem").dropna()
+            cohort["same_chemicals_anchor_classes"] = bootstrap_correlation(common_anchors[["rank20_2",*keys]])
         if "hit_count" in data and data.hit_count.notna().any():
             legacy = data.loc[data.rule.eq("p5_1"),["chem","reference"]].merge(
                 anchors[["chem","n_active"]],on="chem").dropna()

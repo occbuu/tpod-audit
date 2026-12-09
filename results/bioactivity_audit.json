@@ -110,6 +110,23 @@
           ]
         }
       },
+      "same_chemicals_anchor_classes": {
+        "n": 73,
+        "specific_p5": 0.3985560903369123,
+        "specific_p5_ci": [
+          0.18543023383803406,
+          0.5755512313204413
+        ],
+        "cytotoxicity_p5": 0.41527829199062083,
+        "cytotoxicity_p5_ci": [
+          0.21066276702769804,
+          0.5830864140743095
+        ],
+        "viability_minus_filtered_ci": [
+          -0.23714229452152474,
+          0.25054083875791683
+        ]
+      },
       "endpoint": {
         "p5_1": {
           "raw_min": {
@@ -1330,6 +1347,23 @@
           ]
         }
       },
+      "same_chemicals_anchor_classes": {
+        "n": 62,
+        "specific_p5": 0.3222029160685956,
+        "specific_p5_ci": [
+          0.08832993977605025,
+          0.5343061283978834
+        ],
+        "cytotoxicity_p5": 0.39863512172485405,
+        "cytotoxicity_p5_ci": [
+          0.17010152202588957,
+          0.5986317938257655
+        ],
+        "viability_minus_filtered_ci": [
+          -0.1817679902230887,
+          0.35320863354587145
+        ]
+      },
       "endpoint": {
         "p5_1": {
           "raw_min": {
@@ -2307,6 +2341,23 @@
             1.435796420581654
           ]
         }
+      },
+      "same_chemicals_anchor_classes": {
+        "n": 62,
+        "specific_p5": 0.3222029160685956,
+        "specific_p5_ci": [
+          0.08832993977605025,
+          0.5343061283978834
+        ],
+        "cytotoxicity_p5": 0.39863512172485405,
+        "cytotoxicity_p5_ci": [
+          0.17010152202588957,
+          0.5986317938257655
+        ],
+        "viability_minus_filtered_ci": [
+          -0.1817679902230887,
+          0.35320863354587145
+        ]
       },
       "legacy_vs_active_count": {
         "n": 119,

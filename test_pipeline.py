@@ -124,6 +124,13 @@ class EndpointAuditTests(unittest.TestCase):
         np.testing.assert_allclose(coverage_reference(85,93,.95),[82/93,1])
         self.assertEqual(coverage_reference(85,93,.99),[1.,1.])
 
+    def test_viability_and_filtered_anchor_difference_uses_a_paired_bootstrap(self):
+        x = np.arange(12, dtype=float)
+        frame = pd.DataFrame({"rank20_2":x, "specific_p5":x, "cytotoxicity_p5":-x})
+        result = bootstrap_correlation(frame)
+        self.assertEqual(result["n"],12)
+        np.testing.assert_allclose(result["viability_minus_filtered_ci"],[-2.,-2.])
+
     def test_adaptive_scores_share_a_pooled_calibration_set(self):
         x = np.arange(32, dtype=float)
         frame = pd.DataFrame({"reference": x, "median": x - .25,

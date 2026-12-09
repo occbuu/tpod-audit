@@ -14,7 +14,7 @@ from evaluate import anchor_agreement, calibrate, followup, paired_ci
 
 
 def endpoints(curves, observed, grid, bmr):
-    """Paper 1 constrained Hill family, BIC against zero and probe-level p5."""
+    """Zero-null Hill grid and a fifth-percentile crossing summary."""
     x, xx, midpoint, slope = design_matrix(tuple(observed), tuple(grid))
     n = len(observed)
     data = curves[:, list(observed), :].transpose(1, 0, 2).reshape(n, -1)

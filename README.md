@@ -1,6 +1,6 @@
 # Transcriptomic endpoint audit
 
-Research code for Paper 2. The analysis compares six transcriptomic point-of-departure definitions across HepaRG and U-2 OS, tests frozen HepaRG-to-U-2 OS transfer, benchmarks conformal intervals and dose follow-up, and compares endpoints with filtered Tox21 AC50 and ToxValDB NOAEL values.
+Research code for *Sensitivity of transcriptomic points of departure to endpoint definition and sparse dose design*. The analysis compares six transcriptomic point-of-departure definitions across HepaRG and U-2 OS, evaluates sparse recovery and frozen transfer in both directions, benchmarks conformal intervals and dose follow-up, and compares endpoints with filtered Tox21 AC50 and ToxValDB NOAEL values.
 
 ## Installation and quick check
 
@@ -12,7 +12,7 @@ python -m unittest -v
 python render_revision.py --summary-only
 ```
 
-The last command uses the included aggregate JSON files to create five figures and three LaTeX tables in `generated/`. The matched-anchor scatter plot uses per-chemical outputs from the full workflow.
+The last command uses the included aggregate JSON files to create five figures and five LaTeX tables in `generated/`. The matched-anchor scatter plot uses per-chemical outputs from the full workflow.
 
 ## Full analysis
 

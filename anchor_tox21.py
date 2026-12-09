@@ -76,15 +76,10 @@ def main():
     parser.add_argument("--cohort", type=Path, default=Path("data/processed/u2os.npz"))
     parser.add_argument("--points", type=Path, default=Path("data/processed"))
     parser.add_argument("--out", type=Path, default=Path("results/tox21_u2os.json"))
-    parser.add_argument("--heparg-crosswalk", type=Path)
-    parser.add_argument("--heparg-archive", type=Path, default=Path("data/archive"))
     args = parser.parse_args()
     with np.load(args.cohort) as data:
         expected = set(data["chemicals"][data["test"]])
-    heparg = (pd.read_csv(args.heparg_crosswalk, dtype={"dtxsid": str})
-              if args.heparg_crosswalk else None)
-    aliases = set(heparg.dtxsid) if heparg is not None else set()
-    table, metadata = anchors(args.release, expected | aliases)
+    table, metadata = anchors(args.release, expected)
     results = {}
     for mode in ("mean", "median"):
         test = pd.read_csv(args.points / f"heldout_{mode}.csv")
@@ -95,18 +90,6 @@ def main():
                 columns={statistic: "bioactivity"}))
             for statistic in ("minimum", "median")
         }
-    if heparg is not None:
-        rows = pd.read_csv(args.heparg_archive / "s50_joint_tpod_rows_test.csv")
-        translated = table.merge(heparg, left_on="chem", right_on="dtxsid", validate="one_to_one")
-        for label, tag in [("HepaRG 1+3+6+8", "budget_m4"), ("HepaRG 3+5+7+8", "sparse_main_3+5+7+8")]:
-            points = rows.loc[rows.design_tag.eq(tag)].rename(columns={
-                "gold": "reference", "hill_direct": "direct", "ridge_joint_med": "median",
-            })
-            results[label] = {
-                statistic: anchor_agreement(points, translated[["chem_y", statistic]].rename(
-                    columns={"chem_y": "chem", statistic: "bioactivity"}))
-                for statistic in ("minimum", "median")
-            }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps({"source": args.release.name, **metadata, "agreement": results},
                                    indent=2, allow_nan=False) + "\n", encoding="utf-8")

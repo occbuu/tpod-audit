@@ -47,7 +47,11 @@ def mechanisms(out, stats):
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.25), layout="constrained")
     ax = axes[0]
     early = np.linspace(-1.48,-1.38,50)
-    sizes = np.arange(0,1501,10)
+    percentile = .05
+    last_early = (len(early)-1)/percentile + 1 - len(early)
+    first_late = len(early)/percentile + 1 - len(early)
+    sizes = np.unique(np.r_[np.arange(0,1501,10), np.arange(int(last_early),int(first_late)+1)])
+    ax.axvspan(last_early+1,first_late,color="#d7e5ed",alpha=.8,linewidth=0)
     late = np.linspace(-.5,1,1500)
     mixtures = [np.r_[early,late[:n]] for n in sizes]
     ax.plot(sizes,[np.percentile(x,5) for x in mixtures],label="p5",color=BLUE)
@@ -107,7 +111,7 @@ def matched_scatter(out, processed, correlations):
             ax = axes[i, j]
             matched = values.merge(whole[["p5_1", "rank20_2"]], on="chem").dropna()
             stats = correlations[f"{cell} Within"]["same_chemicals"][anchor]
-            for key, name, marker, color in [("p5_1", "Legacy p5", "o", BLUE),
+            for key, name, marker, color in [("p5_1", "p5, 1 SD", "o", BLUE),
                                               ("rank20_2", "Rank 20", "^", ORANGE)]:
                 ax.scatter(matched[anchor], matched[key], s=15, alpha=.65, marker=marker,
                            color=color, linewidths=0,label=name)
