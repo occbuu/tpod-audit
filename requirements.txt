@@ -1,6 +1,3 @@
-numpy==2.5.3
-pandas==3.0.6
-scipy==1.18.1
-openpyxl==3.1.5
-matplotlib==3.11.2
-threadpoolctl==3.7.0
+-r demo_app/requirements.txt
+matplotlib>=3.8,<4
+openpyxl>=3.1,<4

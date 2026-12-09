@@ -1,6 +1,7 @@
 """Interactive companion for the tPOD endpoint audit."""
 import json
 from pathlib import Path
+from importlib.util import find_spec
 
 import numpy as np
 import pandas as pd
@@ -10,7 +11,10 @@ from scipy.stats import spearmanr
 import streamlit as st
 from threadpoolctl import threadpool_limits
 
-from demo_app.tpod_engine import compute, parse_profile
+if find_spec("demo_app") is not None:
+    from demo_app.tpod_engine import compute, parse_profile
+else:
+    from tpod_engine import compute, parse_profile
 
 ASSETS = Path(__file__).resolve().parent/"assets"
 NAMES = {"p5_1":"p5, 1 SD","p5_1349":"p5, 1.349 SD","rank20_1349":"Rank 20, 1.349 SD",

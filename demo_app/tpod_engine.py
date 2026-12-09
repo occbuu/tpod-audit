@@ -2,7 +2,10 @@
 import numpy as np
 import pandas as pd
 
-from endpoint_audit import crossings, fitted_curve, summarize
+if __package__:
+    from .curve_core import crossings, fitted_curve, summarize
+else:
+    from curve_core import crossings, fitted_curve, summarize
 
 
 def compute(curves, observed, grid, noise, multiplier, aggregation, value, offset, in_grid):

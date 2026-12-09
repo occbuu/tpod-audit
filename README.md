@@ -4,7 +4,7 @@ Research code for Paper 2. The analysis compares six transcriptomic point-of-dep
 
 ## Installation and quick check
 
-Run these commands from the repository root in an activated Python virtual environment. The study used Python 3.14.8 and the versions in `requirements.txt`.
+Run these commands from the repository root in an activated Python virtual environment. The study used Python 3.14.8. Benchmark versions are recorded in `requirements-analysis-lock.txt`.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -45,11 +45,12 @@ python prepare_u2os.py --peer data/processed/heparg_own.npz --out data/processed
 python review_audit.py wells
 python review_audit.py heparg
 python review_audit.py u2os
+python review_noise.py
 python tcpl_reference.py
 python render_revision.py
 ```
 
-The optional R comparator requires R and CRAN tcplfit2. For a headless run, `--source DIRECTORY` accepts the unpacked official CRAN source and requires the package numDeriv. The shipped comparison uses a seeded 30-chemical subset from U-2 OS with filtered Tox21 matches. Run the original endpoint audit to regenerate the training-constant and conformal sensitivity summaries.
+The optional R comparator requires R and CRAN tcplfit2. For a headless run, `--source DIRECTORY` accepts the unpacked official CRAN source and requires the package numDeriv. The default comparison starts from all 117 held-out U-2 OS chemicals with filtered Tox21 matches. Use --cohort pilot to regenerate the original seeded 30-chemical sensitivity. Run the original endpoint audit to regenerate the training-constant and conformal sensitivity summaries.
 
 See the [interactive demo](demo_app/README.md).
 

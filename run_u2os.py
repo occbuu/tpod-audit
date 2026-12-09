@@ -2,24 +2,15 @@
 import argparse
 import itertools
 import json
-from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
+from demo_app.curve_core import design_matrix
 from conditional_curve import ConditionalCurveModel
 from evaluate import anchor_agreement, calibrate, followup, paired_ci
-
-
-@lru_cache
-def design_matrix(observed, grid):
-    centers = np.linspace(grid[0], grid[-1], 17)
-    slope, midpoint = np.array(list(itertools.product((.5, 1., 2., 4.), centers))).T
-    design = 1 / (1 + 10 ** (slope[:, None] * (midpoint[:, None] - np.asarray(grid)[list(observed)])))
-    design = design.astype(np.float32)
-    return design, np.square(design).sum(axis=1)[:, None], midpoint, slope
 
 
 def endpoints(curves, observed, grid, bmr):

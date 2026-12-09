@@ -18,3 +18,4 @@ Thumbs.db
 *.pt
 *.pth
 *.ckpt
+!/demo_app/assets/u2os_subset.npz

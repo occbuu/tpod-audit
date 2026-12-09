@@ -1,4 +1,4 @@
-"""Run a seeded held-out U-2 OS sample through the EPA tcplfit2 fitting core."""
+"""Run the filtered-Tox21 held-out U-2 OS cohort through the EPA tcplfit2 fitting core."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -19,13 +19,17 @@ def main():
     p.add_argument("--rscript",default="Rscript")
     p.add_argument("--source",type=Path,help="Optional unpacked CRAN tcplfit2 source for headless use")
     p.add_argument("--workers",type=int,default=4)
+    p.add_argument("--cohort",choices=["all-filtered","pilot"],default="all-filtered",
+                   help="Use every filtered-anchor match or reproduce the original seeded sample")
     p.add_argument("--reuse-fits",action="store_true",help="Summarize cached fits after verifying the exact input shards")
     args=p.parse_args()
     data=load_cohort("u2os")
     anchor=pd.read_csv(ROOT/"activity_anchors.csv").set_index("chem").specific_p5
     test=data["test"]
     candidates=test[anchor.reindex(data["chemicals"][test]).notna().to_numpy()]
-    chosen=np.random.default_rng(31908).choice(candidates,30,replace=False)
+    chosen=(candidates if args.cohort=="all-filtered" else
+            np.random.default_rng(31908).choice(candidates,30,replace=False))
+    suffix="" if args.cohort=="pilot" else "_full"
     wells=data["wells"][chosen]
     scale=noise(data["wells"][data["train"]])
     means=wells.mean(axis=2)
@@ -45,8 +49,8 @@ def main():
 
     def run(shard):
         idx, section = shard
-        assay=ROOT/f"tcpl_input_{idx}.csv"
-        response=ROOT/f"tcpl_output_{idx}.csv"
+        assay=ROOT/f"tcpl{suffix}_input_{idx}.csv"
+        response=ROOT/f"tcpl{suffix}_output_{idx}.csv"
         if args.reuse_fits:
             if not assay.exists() or assay.read_text()!=section.to_csv(index=False,lineterminator="\n"):
                 raise ValueError(f"Cached input differs for shard {idx}")
@@ -79,14 +83,20 @@ def main():
         raw=crossings(fit,multiplier*scale,grid,included.shape)
         custom[key]=summarize(np.where(included,raw,np.nan),rank)
     comparison=pd.concat([pairs,custom[["p5_1","rank20_2"]].add_prefix("grid_")],axis=1)
-    report={"engine":results.version.iloc[0],"n":len(chosen),"screened_probes":len(case),
+    original = (pd.read_csv(ROOT/"endpoint_u2os.csv")
+                .loc[lambda d:d["mode"].eq("Within")]
+                .pivot(index="chem",columns="rule",values="reference"))
+    legacy = original[["p5_1","rank20_2"]].reindex(data["chemicals"][chosen]).notna().all(axis=1).to_numpy()
+    report={"engine":str(results.version.iloc[0]),"cohort":args.cohort,
+            "original_common_count":int(legacy.sum()),
+            "tcpl_on_original_common":bootstrap_correlation(pairs.loc[legacy].dropna()),"n":len(chosen),"screened_probes":len(case),
             "n_fit_error":int(results.failed.sum()),"n_endpoints":pairs[["p5_1","rank20_2"]].count().to_dict(),
             "matched":matched,"grid_matched":bootstrap_correlation(custom.dropna()),
             "both_engines":bootstrap_correlation(comparison.dropna()),
             "grid_n_endpoints":custom[["p5_1","rank20_2"]].count().to_dict(),"each":{k:bootstrap_correlation(pairs[["anchor",k]].dropna())
                                      for k in ("p5_1","rank20_2")},
             "model_counts":results.model.value_counts().to_dict()}
-    Path("results/tcpl_reference.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",
+    Path(f"results/tcpl_reference{suffix}.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",
                                                    encoding="utf-8")
 
 
